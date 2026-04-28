@@ -1,0 +1,44 @@
+-- Kavo UI Delta Version (deltaexecutor1222) + Anti-AFK
+local Kavo = loadstring(game:HttpGet("https://raw.githubusercontent.com/deltaexecutor1222/KavoUI./main/source.lua"))()
+
+local Window = Kavo:CreateLib("Delta Hub v2.718", "DarkTheme")
+
+local Main = Window:NewTab("Principal")
+local Section = Main:NewSection("Funciones Universales")
+
+-- Anti-AFK
+Section:NewToggle("🛡️ Anti-AFK", "Evita kick por inactividad", function(state)
+    if state then
+        local vu = game:GetService('VirtualUser')
+        game:GetService('Players').LocalPlayer.Idled:Connect(function()
+            vu:Button2Down(Vector2.new(0,0), workspace.CurrentCamera.CFrame)
+            wait(1)
+            vu:Button2Up(Vector2.new(0,0), workspace.CurrentCamera.CFrame)
+        end)
+        Kavo:Notify("Anti-AFK", "Activado ✅", 5)
+    else
+        Kavo:Notify("Anti-AFK", "Desactivado ❌", 3)
+    end
+end)
+
+Section:NewButton("Fly + Noclip", "Activa Fly y Noclip", function()
+    loadstring(game:HttpGet("https://pastebin.com/raw/7Z4v2v2K"))()
+end)
+
+Section:NewSlider("WalkSpeed", "Velocidad de caminar", 500, 16, function(s)
+    pcall(function() game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = s end)
+end)
+
+Section:NewSlider("JumpPower", "Poder de salto", 300, 50, function(s)
+    pcall(function() game.Players.LocalPlayer.Character.Humanoid.JumpPower = s end)
+end)
+
+Section:NewButton("ESP Jugadores", "Ver jugadores", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/Exunys/ESP/main/Source.lua"))()
+end)
+
+Section:NewButton("Infinite Yield", "Cargar hub clásico", function()
+    loadstring(game:HttpGet('https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source'))()
+end)
+
+print("✅ Kavo UI cargada desde deltaexecutor1222")
